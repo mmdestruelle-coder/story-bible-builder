@@ -17,3 +17,26 @@ Features for the coded version, in no order. Written down so they are not forgot
 - Path 2: let a user paste their own API key (stored in their browser) as an alternative for people who have one.
 - Path 3 (not recommended): self-host an open-weight model; costs more than the API at small scale and writes worse.
 - Check docs.claude.com for current API details when building.
+
+## Done-marking and a progress ring (Dec 22)
+
+- A circular percentage tracker at the top of each bible that counts blocks marked done.
+- A button at the bottom of each block. Clicking it marks the block done: the block locks, the button changes color and its label flips from "Save" (or "Done") to "Edit". Edit unlocks it and removes it from the count until it is marked done again.
+- Keep autosave underneath: the button means "finished", not "stored". Nothing should be lost if the user never clicks it.
+- The ring replaces the "N of 11 sections started" bar, which counts any text as progress; a done-count is a truer number.
+- Possible follow-on: keep the last saved version of a block so Edit can be reverted to what was marked done. A commit history for a bible; the Save button is the commit.
+
+## AI collaborator (Dec 22)
+
+- A chat beside the builder that reads the current bible, so ideas bounced off it stay consistent with what is written.
+- Suggestions arrive as cards ("Add to Characters › Ines › Want: …") with Accept / Decline. The AI never writes into a field on its own; no accept-all. Accepted text does not count a block as done.
+- Research (web-backed) is a later step; conversation first.
+- Paying for it: first version is bring-your-own-key (user's key in their browser; site stays static and free). A hosted key means a server, accounts and limits.
+- Opt-in, with an honest line about what leaves the browser when it is on; "Your words stay yours" stays true for everyone who leaves it off.
+- Build order: fields per medium → done-marking → chat with bible context → commit cards → research.
+- Rollout: bring-your-own-key first. Landing note states the user's cost plainly (own key, $5 lasts months, how to get one), no promises about a future free tier. Beside the key field, a count of "I'd use this if it were built in" clicks or an email box; that number decides whether a server and a free allowance on TRME's key are worth it. Switch keeps BYOK as the unlimited option.
+- Measuring: privacy-respecting analytics (GoatCounter or similar; no cookies, counts visits not content; one line on About saying so). Events worth counting: builder opened, bible compiled, AI feature tried, "I'd use this if built in" clicked. Distinct users is approximate (distinct browsers per day), fine for this decision.
+- Decision rule (fill in before data arrives): review at 3 months; decide at 6. Server + free allowance on TRME's key if AI-wanted count ≥ ____ and returning builders ≥ ____.
+- Newsletter: optional email signup on landing and About (Buttondown or similar; unsubscribe + short privacy note). Tips on using the AI feature are what it's for; subscribers can tick "send me AI tips." Keep the list opt-in and the usage counts anonymous.
+- No login wall for the builder. Accounts only ever as optional "sign in to sync" across devices, if that day comes.
+- Later: a writers' club behind an optional sign-in. Builder stays free and complete; the club adds only what needs an account anyway (sync, AI allowance on TRME's key, members' space, workshops/feedback, early access). Ties to TRME's teaching side.

@@ -188,6 +188,7 @@ textarea { min-height: 96px; resize: vertical }
 @media (max-width: 820px) { .hero, .steps { grid-template-columns: 1fr } .steps h2 { grid-column: auto } }
 
 /* ---- Brand artwork ---- */
-.brandline { margin: 28px 0 0 } .brandline img { display: block; width: 100%; max-width: 900px; height: auto; border-radius: 8px; border: 1px solid var(--gold) }
+.brandline { width: 100vw; margin: 56px 0 -24px calc(50% - 50vw) }
+.brandline img { display: block; width: 100%; height: auto; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold) }
 .about-logo { float: right; width: 200px; height: auto; margin: 0 0 16px 24px; border-radius: 8px; border: 1px solid var(--gold) }
 @media (max-width: 600px) { .about-logo { float: none; display: block; margin: 0 0 16px } }

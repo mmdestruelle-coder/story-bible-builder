@@ -18,7 +18,7 @@
   let current = 0;              // index of the active section
   for (const m in MEDIA) if (!data.bibles[m]) data.bibles[m] = {};
 
-  /* The Media menu in the header links to index.html#novel, #screen, etc.
+  /* The Builder menu in the header links to index.html#novel, #screen, etc.
      A hash in the address picks the medium; switching media sets the hash,
      so the address can be bookmarked or shared. */
   function mediumFromHash() { const h = location.hash.replace("#", ""); return MEDIA[h] ? h : null; }

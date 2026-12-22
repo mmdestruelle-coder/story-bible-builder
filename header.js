@@ -32,8 +32,9 @@
 
   const NAV = [
     { label: "Home", href: "index.html" },
-    { label: "Builder", href: "builder.html" },
-    { label: "Media", items: MEDIA_ITEMS },
+    /* Builder is a dropdown: pick the medium you are building. The
+       builder page itself remembers the last one used. */
+    { label: "Builder", page: "builder.html", items: MEDIA_ITEMS },
     { label: "How to Use", href: "guide.html" },
     { label: "About TRME", href: "about.html" }
   ];
@@ -67,7 +68,7 @@
         <nav class="site-nav" id="siteNav" aria-label="Site">
           ${NAV.map(item => item.items
             ? `<div class="dd">
-                 <button class="dd-btn" aria-expanded="false" aria-haspopup="true">${esc(item.label)} <span class="caret" aria-hidden="true">▾</span></button>
+                 <button class="dd-btn" aria-expanded="false" aria-haspopup="true" ${item.page === here ? 'aria-current="page"' : ""}>${esc(item.label)} <span class="caret" aria-hidden="true">▾</span></button>
                  <ul class="dd-menu" hidden>${item.items.map(i => `<li>${linkHtml(i)}</li>`).join("")}</ul>
                </div>`
             : linkHtml(item)).join("")}

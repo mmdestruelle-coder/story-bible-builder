@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Builder · Story Bible Builder</title>
+<meta name="claude:search" content="A tool for building a story bible step by step. Pick a medium (novel, film or TV script, comic or graphic novel, video game, tabletop game), work through its sections one page at a time with guidance on each, then compile everything into one formatted bible you can copy, download or print. Data stays in your browser with backup codes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Top bar: title, medium picker, progress -->
+<header class="top">
+  <div class="row">
+    <div>
+      <h1 id="mediumTitle">Novel bible</h1>
+      <div class="tagline">One section at a time, then compile · switch media from the Media menu</div>
+    </div>
+    <div class="progress" id="progress">
+      <span id="progressLabel">0 of 0 sections started</span>
+      <div class="bar"><i id="progressBar"></i></div>
+    </div>
+  </div>
+  <div class="row">
+    <p class="note" id="blurb" style="margin:0"></p>
+    <div class="toolbar">
+      <button id="compileBtn" class="primary">Compile bible</button>
+    </div>
+  </div>
+</header>
+
+<!-- Workspace: section rail + active section -->
+<main class="work" id="work">
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
+  <section class="panel" id="panel"></section>
+</main>
+
+<!-- Compiled view (hidden until Compile) -->
+<main class="work" id="compiled" hidden style="grid-template-columns:1fr">
+  <div class="toolbar" style="margin-bottom:12px">
+    <button id="backBtn">Back to editing</button>
+    <span class="spacer"></span>
+    <button id="copyMdBtn">Copy as Markdown</button>
+    <button id="dlMdBtn">Download .md</button>
+    <button id="dlHtmlBtn">Download .html</button>
+    <button id="printBtn">Print</button>
+  </div>
+  <article class="doc" id="doc"></article>
+</main>
+
+<!-- Backup and restore -->
+<section class="backup">
+  <h2 style="font-size:18px">Backup and restore</h2>
+  <p class="note">Everything you type is saved in this browser only. Make a backup code when you finish a session and keep it somewhere safe; paste it here to restore on another device. The code holds all five media at once.</p>
+  <div class="toolbar">
+    <button id="makeBtn">Make backup code</button>
+    <button id="copyCodeBtn">Copy code</button>
+    <span class="spacer"></span>
+    <button id="restoreBtn">Restore from code</button>
+    <button id="clearBtn" class="ghost">Clear this medium</button>
+  </div>
+  <textarea id="code" aria-label="Backup code" placeholder="Backup code appears here, or paste one to restore"></textarea>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="header.js"></script>
+<script src="sections.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

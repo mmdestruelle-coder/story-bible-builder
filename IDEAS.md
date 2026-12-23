@@ -40,3 +40,21 @@ Features for the coded version, in no order. Written down so they are not forgot
 - Newsletter: optional email signup on landing and About (Buttondown or similar; unsubscribe + short privacy note). Tips on using the AI feature are what it's for; subscribers can tick "send me AI tips." Keep the list opt-in and the usage counts anonymous.
 - No login wall for the builder. Accounts only ever as optional "sign in to sync" across devices, if that day comes.
 - Later: a writers' club behind an optional sign-in. Builder stays free and complete; the club adds only what needs an account anyway (sync, AI allowance on TRME's key, members' space, workshops/feedback, early access). Ties to TRME's teaching side.
+
+## Vocabulary and structure (Dec 23)
+
+- Three levels, named the user's way: **page** (a medium's bible), **category** (the rail: Characters, Locations, Timeline…), **section** (the parts within a category: under Characters, Protagonist / Antagonist / Secondary / Supporting). Each page explains what it's for; each section says what to enter.
+- Today's code has two levels (rail item → fields). Adding the category→section level is a change to `sections.js` (one more nesting) and to the panel rendering (one more loop). Decide the data shape before retyping `sections.js` in the rebuild.
+- Use these words everywhere: rail, guide page, builder top line, REBUILD.md.
+
+## Projects: more than one bible per medium (Dec 23)
+
+- Today: one bible per medium; a second novel would overwrite the first. Needed: a list of **projects**, each a bible with a title, a medium, and a last-edited date; `data.current` points at the open one.
+- "My bibles" view: list, New bible (title + medium), Open, Duplicate (Book Two starts from Book One), Delete with a confirm.
+- Builder top line shows "Title · Novel bible" with a switcher.
+- Backup codes per project as well as for everything.
+- Hash routing points at a project, not just a medium.
+- Vocabulary: a bible is a project; its medium decides its categories; categories hold sections.
+- Changes `load()`, `save()`, backup/restore, routing. Decide the data shape (together with category/section) before retyping `app.js`.
+- Storage: browsers allow about 5 MB per site, shared by all bibles. Text is cheap (a 50k-word bible ≈ 300 KB); images (~150 KB each after shrinking) are the cost, roughly 25–30 total. The library now shows a meter. A "finish one before you start another" rule should be a writer-set cap on open bibles (default 3?), with a completed bible not counting; ties to done-marking. Not a storage rule.
+- More image room: move images from localStorage (5 MB) to IndexedDB (hundreds of MB+), stored as blobs keyed per entry; text stays put. Backup splits: codes for text, a Download/Restore backup file for everything incl. images. Ask for persistent storage once. First async code in the project. Allows larger than 1,000 px images.

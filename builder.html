@@ -14,8 +14,8 @@
 <header class="top">
   <div class="row">
     <div>
-      <h1 id="mediumTitle">Novel bible</h1>
-      <div class="tagline">One section at a time, then compile · switch media from the Builder menu</div>
+      <h1 id="mediumTitle">My bibles</h1>
+      <div class="tagline" id="tagline">Every bible you have started in this browser</div>
     </div>
     <div class="progress" id="progress">
       <span id="progressLabel">0 of 0 sections started</span>
@@ -24,11 +24,16 @@
   </div>
   <div class="row">
     <p class="note" id="blurb" style="margin:0"></p>
-    <div class="toolbar">
+    <div class="toolbar" id="projectTools" hidden>
+      <button id="libraryBtn" class="ghost">My bibles</button>
+      <button id="renameBtn" class="ghost">Rename</button>
       <button id="compileBtn" class="primary">Compile bible</button>
     </div>
   </div>
 </header>
+
+<!-- Library: every bible in this browser, and the form to start one -->
+<main class="page library" id="library"></main>
 
 <!-- Workspace: section rail + active section -->
 <main class="work" id="work">
@@ -50,15 +55,22 @@
 </main>
 
 <!-- Backup and restore -->
-<section class="backup">
+<section class="backup" id="backup">
   <h2 style="font-size:18px">Backup and restore</h2>
-  <p class="note">Everything you type is saved in this browser only. Make a backup code when you finish a session and keep it somewhere safe; paste it here to restore on another device. The code holds all five media at once.</p>
+  <p class="note">Everything you type is saved in this browser only. A <strong>backup file</strong> carries everything, pictures included: download one when you finish a session and keep it somewhere safe, or open it on another device to pick up there. A <strong>backup code</strong> is the quick version for text only, small enough to paste into a note.</p>
   <div class="toolbar">
-    <button id="makeBtn">Make backup code</button>
-    <button id="copyCodeBtn">Copy code</button>
+    <button id="dlBackupBtn" class="primary">Backup file for this bible</button>
+    <button id="dlAllBackupBtn">Backup file for everything</button>
     <span class="spacer"></span>
-    <button id="restoreBtn">Restore from code</button>
-    <button id="clearBtn" class="ghost">Clear this medium</button>
+    <label class="filebtn"><input type="file" id="restoreFile" accept="application/json,.json">Restore from file…</label>
+  </div>
+  <div class="toolbar" style="margin-top:8px">
+    <button id="makeBtn" class="ghost">Code for this bible</button>
+    <button id="makeAllBtn" class="ghost">Code for everything</button>
+    <button id="copyCodeBtn" class="ghost">Copy code</button>
+    <span class="spacer"></span>
+    <button id="restoreBtn" class="ghost">Restore from code</button>
+    <button id="clearBtn" class="ghost">Clear this bible</button>
   </div>
   <textarea id="code" aria-label="Backup code" placeholder="Backup code appears here, or paste one to restore"></textarea>
 </section>
@@ -66,6 +78,7 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="header.js"></script>
+<script src="store.js"></script>
 <script src="sections.js"></script>
 <script src="app.js"></script>
 </body>

@@ -207,3 +207,21 @@ textarea { min-height: 96px; resize: vertical }
 .brandline img { display: block; width: 100%; height: auto }
 .about-logo { float: right; width: 200px; height: auto; margin: 0 0 16px 24px; border-radius: 8px; border: 1px solid var(--gold) }
 @media (max-width: 600px) { .about-logo { float: none; display: block; margin: 0 0 16px } }
+
+/* ---- Library (My bibles) ---- */
+.library { padding-top: 20px }
+.newbible { padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel) }
+.newbible h2 { margin: 0 0 12px; font-size: 20px }
+.newbible .fields { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); display: grid; gap: 12px }
+.newbible select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit }
+.libgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px }
+.libcard { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); display: grid; gap: 8px }
+.libcard h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 20px }
+.libcard .toolbar { margin-top: 6px }
+@media (max-width: 600px) { .newbible .fields { grid-template-columns: 1fr } }
+.meter { display: grid; gap: 6px; margin: 0 0 14px }
+.meter .bar { height: 6px; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: 3px; overflow: hidden }
+.meter .bar i { display: block; height: 100%; background: var(--accent) }
+.filebtn { display: inline-block; padding: 9px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); cursor: pointer; font: inherit; font-weight: 600; font-size: 14px }
+.filebtn:hover { border-color: var(--accent) }
+.filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden }

@@ -176,8 +176,8 @@ textarea { min-height: 96px; resize: vertical }
 .media-art img { width: min(100%, 460px); height: auto; filter: drop-shadow(0 18px 40px rgba(0,0,0,.35)) }
 .media-row .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 .media-row .cards .mcard:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 7px); justify-self: center }
-@media (max-width: 820px) { .media-row { grid-template-columns: 1fr } .media-art img { width: min(100%, 360px) } }
-@media (max-width: 520px) { .media-row .cards { grid-template-columns: 1fr } }
+@media (max-width: 400px) { .media-row { grid-template-columns: 1fr } .media-art img { width: min(100%, 360px) } }
+@media (max-width: 400px) { .media-row .cards { grid-template-columns: 1fr } }
 .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,.14); background: var(--panel) }
 .shot figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center }
 .landing h2 { font-size: 28px; margin-bottom: 8px }
@@ -194,7 +194,9 @@ textarea { min-height: 96px; resize: vertical }
 .steptext::before { content: counter(step); flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-family: var(--display); font-size: 18px; margin-top: 2px }
 .stepshot { margin: 0; min-width: 0; justify-self: start }
 .stepshot img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.12) }
-.steplist li:nth-child(3) .stepshot img { max-width: 420px }
+.steplist li:nth-child(1) .stepshot img { max-width: 400px }
+.steplist li:nth-child(2) .stepshot img { max-width: 400px }
+.steplist li:nth-child(3) .stepshot img { max-width: 400px }
 .reassure { max-width: 68ch }
 .reassure p { line-height: 1.6 }
 @media (max-width: 820px) { .hero, .steplist li { grid-template-columns: 1fr } }

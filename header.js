@@ -16,18 +16,22 @@
    ============================================================ */
 (function () {
   const BRAND = {
-    company: "Transcending Reality Media",
+    company: "from Transcending Reality Media Entertainment",
     short: "TRME",
     product: "Story Bible Builder"
   };
 
   /* Media items link to the builder with a hash; app.js reads it. */
   const MEDIA_ITEMS = [
+    { label: "My bibles", href: "builder.html#library" },
+    { heading: "Start a story" },
     { label: "Novel", href: "builder.html#novel" },
     { label: "Film / TV Script", href: "builder.html#screen" },
     { label: "Comic / Graphic Novel", href: "builder.html#comic" },
     { label: "Video Game", href: "builder.html#game" },
-    { label: "Tabletop Game", href: "builder.html#tabletop" }
+    { label: "Tabletop Game", href: "builder.html#tabletop" },
+    { heading: "Start a world", note: "for a series" },
+    { label: "World", href: "builder.html#world" }
   ];
 
   const NAV = [
@@ -56,7 +60,7 @@
     <header class="site">
       <div class="site-inner">
         <a class="brand" href="index.html" aria-label="${esc(BRAND.product)} home">
-          <img class="brand-mark" src="img/trme-mark.svg" alt="" width="40" height="40">
+          <img class="brand-mark" src="img/builder-mark.png" alt="" width="40" height="40">
           <span class="brand-text">
             <span class="brand-product">${esc(BRAND.product)}</span>
             <span class="brand-company">${esc(BRAND.company)}</span>
@@ -69,7 +73,9 @@
           ${NAV.map(item => item.items
             ? `<div class="dd">
                  <button class="dd-btn" aria-expanded="false" aria-haspopup="true" ${item.page === here ? 'aria-current="page"' : ""}>${esc(item.label)} <span class="caret" aria-hidden="true">▾</span></button>
-                 <ul class="dd-menu" hidden>${item.items.map(i => `<li>${linkHtml(i)}</li>`).join("")}</ul>
+                 <ul class="dd-menu" hidden>${item.items.map(i => i.heading
+                   ? `<li class="dd-head">${esc(i.heading)}${i.note ? ` <span>· ${esc(i.note)}</span>` : ""}</li>`
+                   : `<li>${linkHtml(i)}</li>`).join("")}</ul>
                </div>`
             : linkHtml(item)).join("")}
         </nav>

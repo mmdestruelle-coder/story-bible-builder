@@ -58,3 +58,72 @@ Features for the coded version, in no order. Written down so they are not forgot
 - Changes `load()`, `save()`, backup/restore, routing. Decide the data shape (together with category/section) before retyping `app.js`.
 - Storage: browsers allow about 5 MB per site, shared by all bibles. Text is cheap (a 50k-word bible ≈ 300 KB); images (~150 KB each after shrinking) are the cost, roughly 25–30 total. The library now shows a meter. A "finish one before you start another" rule should be a writer-set cap on open bibles (default 3?), with a completed bible not counting; ties to done-marking. Not a storage rule.
 - More image room: move images from localStorage (5 MB) to IndexedDB (hundreds of MB+), stored as blobs keyed per entry; text stays put. Backup splits: codes for text, a Download/Restore backup file for everything incl. images. Ask for persistent storage once. First async code in the project. Allows larger than 1,000 px images.
+
+## Cover step before compile (Dec 23)
+
+- Compile opens a cover step first: title (prefilled from the bible, editable), author name "as you want it on the cover" (pen names), and a cover picture: upload, later "make one" via the AI feature, or a default (the city scene). Then Build the bible.
+- Title, author and picture are saved on the project; the next compile shows them filled. Picture lives in ImageStore like reference images.
+- The compiled document opens with the cover as page one; print gets a page break after it.
+- Header artwork plan: the land/mist/city scene is a footer on builder pages and the default cover; the site header stays a quiet strip (or a thin crop of the scene's bottom band).
+- Cover step options: Build with this cover / Blank first page (for printing) / No cover, just the bible. None of them nag; the choice is remembered.
+- Front matter: the cover step also takes contact line(s), date / "working draft", optional copyright; all optional, remembered. Compiled doc gets a front-matter page after the cover.
+- Table of contents generated from the rail (numbered, links on screen). Dividers: page break before each category in print with the number and title large. Page numbers in the TOC are not available in a browser without a layout library (Paged.js); start without, revisit if print users ask.
+- Dividers settle findability without page numbers: a bordered page with the category name, printed before each category. Cover step gets a "document style" (3–4 border styles) that applies to cover, front matter and dividers alike; optional per-category picture on the divider from an upload. All saved on the project.
+
+## Landing page decisions (Dec 25)
+- Fonts: Cinzel Decorative (site title), Cinzel (headings), EB Garamond (body), Courier Prime (fields, captions, eyebrow, codes). Self-hosted in fonts/ (OFL); no Google request.
+- Landing h1 and h2 filled with the brand gold gradient; builder headings stay plain ink.
+- Header mark is the book-and-quill tile; company line "from Transcending Reality Media Entertainment".
+- "Made by … in New Orleans" dropped; a copyright colophon sits under the footer banner.
+- Newsletter box sits under Three Steps. The form posts to a placeholder (`data-service="not-connected"`) until a list service (Buttondown or similar) is chosen; its form address goes in the `action`.
+- Still open for the landing page: the land-and-mist header artwork (when generated), the one-line AI-features note (with the AI feature).
+
+## World bibles (Dec 25) — build with category/section, before the rebuild
+
+- **World** is a project type beside the five media: what is true across every story told in it (world, systems, factions, characters, lineages, locations, glossary, style guide, in-world documents, long timeline). No plot, chapter plan or book-specific secrets.
+- A book bible (any medium) may link to one World (`project.worldId`). Shared categories show the World's content live inside the book bible: one record, never copied. Edits made from the book write back to the World.
+- Book-specific additions sit beside shared items (a character only in this book); "promote to World" moves an item up. Timeline shows World history with the book's days laid on it.
+- Characters groups: the World holds the cast; book-level groups (Victims, Council for this book…) are additions.
+- Compile: this book only / this book with its World / the World alone (the series bible as a document).
+- My bibles form gets "Build a World"; media get an optional "part of a world" dropdown.
+- Novel category list (16, Dec 25): Overview · World · Systems · Factions & Institutions · Characters · Relationships & Lineages · Locations · Reference Images · Timeline · Structure & Plot · Secrets & Reveals · Style Guide · Glossary & Naming · In-World Documents · Research & Sources · Series & Future. Possible core set shown by default: 1, 2, 5, 7, 9, 10, 12, 13; the rest switchable on.
+- "Turn this into a World": from a book bible, lift the world-level categories into a new World, link the book to it, leave plot/chapters/secrets in the book. Three entrances: World first; book alone (worlds stay out of the way); book that grows a World later.
+
+## Builder design, agreed from mockups (Dec 25–27)
+
+- Builder menu: My bibles · "Start a story" (five media) · "Start a world · for a series" (World).
+- Rail: two groups, "For beginning writers" (hint: "Start here. The eight every bible needs.") and "For advanced writers" (collapsed; eight more). Opened state remembered. Progress counts the visible set.
+- Inside a category: **group** (gold pill buttons, outlined, active filled; "+ Add a group") → optional **set** (writer-named heading) → **sheet**. Sheets show as collapsed rows (name · one-line summary · done dot); click to open. Rows become the cast/list in the compiled bible.
+- Linked World: a gold badge under the category heading ("Shared with the X world · what you change here changes there"); book-only items marked "book only".
+- Every sheet block has a **Guide me** switch: off = paragraph boxes; on = one question per line. Remembered per writer. Compile stitches either.
+- Reference lines: a closed "What the market expects" style table under a field (word counts by shelf, as of 2026, data in one file).
+- Picture slots: face + full body on characters; one picture on maps, systems (charts), factions (crest/rank chart), locations.
+- Save section button at the foot of every section/sheet = done-marking.
+
+Sections agreed:
+- 01 Overview: Premise · Genre & Audience (with word-count table) · Themes · Tone & Promise · Series (World bible link; must set up / must not reveal).
+- 02 World: Setting · History (event / belief / truth; eras; old wounds; how history is kept) · Geography & Maps (map entries) · Society & Daily Life · Naming & Language · Everyday Rules (incl. "Rules that bite").
+- 03 Systems: Magic · Technology · Creatures & Peoples (+ add kind); nine-field sheets.
+- 04 Factions & Institutions: Powers & Forces · Families & Houses · Councils & Courts · Businesses & Others (+ add); ten-field sheets; sets for e.g. Witch houses.
+- 05 Characters: Protagonists · Antagonists · Secondary · Supporting · Walk-ons (+ add); sheet blocks Who (adds species/kind, family & house, where they live) · Appearance (guided: 11 questions) · Gear (adds skills & training) · Inside · Story (adds first & last appearance).
+- 06 Relationships & Lineages: Family Trees · Bonds · Alliances & Feuds (+ add a tree). Trees: three ways, writer's choice — "Build it for me" (auto from the Family & House field on character sheets; dashed box = dead, dotted line = marriage, note under box), "Draw it myself" (drag boxes/lines on a canvas), "Upload my drawing". Build order: upload first, then hand-draw canvas, then auto-build (hardest piece). Bonds: pairs (two names, kind of bond, history, where it stands at the start, where it ends). Alliances & Feuds: same at house level.
+- 07 Locations: Cities & Regions · Districts & Streets · Buildings & Rooms · Wild & Hidden Places (+ add). Sheet blocks: Where (name/other names, kind, where it is → city sheet, owner, who is usually there) · Senses (see first, sounds, smells, light & weather, time of day it matters) · Layout (rooms & movement, ways in/out, floor plan or picture) · Story (what happens here, what it means, rules of the place, secrets it holds).
+- 08 Reference Images: boards Faces · Places · Costume & Gear · Mood & Palette (+ add). Picture grid with drop zone; per picture: caption, Belongs to (tag to a sheet; shows on that sheet too — same picture, not two uploads), source/credit (out of compile unless chosen), notes.
+- 09 Timeline: tracks Before the Book (world clock; shared in a World) · During the Book (book clock; book-only) · After (seeds for later books) (+ add). Events as one-liners on a gold line with era/part dividers; event opens to when, what, where → Locations, who → Characters, chapter → Structure, track, what it changes. Sort by date.
+- 10 Structure & Plot: Shape (pick none / 3 acts / 4 acts / Save the Cat / Hero's Journey / own parts, with one-line descriptions in a closed reference table) · Chapters (rows laid into the shape; outline at top drawn from rows) · Threads (subplots: start, turns, end) · Loose Ends (plants not yet paid off, filled from the plants field). Chapter row: number & title, whose eyes, where & when, what happens, what it is for, threads it carries, reveals or plants. **No status, word counts or progress dots** — the bible is the plan, not a tracker (user, Dec 28).
+- Mock data from Dec 28 on uses an invented story ("Saltmarsh": Tamsin Rooke, Harbormaster Dyle), never Shadow Games canon.
+- 11 Secrets & Reveals: Secrets · Twists · Red Herrings (+ add); sets; row = title · reveal chapter · who knows. Sheet: the secret, truth behind it, scope (this book / world), who knows at start, who finds out & when, who never finds out, clues planted, what the reveal changes, must not be known before (guard line). Red herring's truth = "nothing".
+- 12 Style Guide: Voice & Tense (Point of view: person, tense, whose eyes & when they change, narrative distance, what the narrator never does; Sound of the prose: sentence rhythm, register, swearing & violence, sample paragraph, writers the sound is near) · Dialogue (how people talk, tags & beats) · Conventions (US/UK spelling, numbers, italics, chapter heads, scene-break mark, capitalization of in-world terms) · Words We Use (two columns: use / don't).
+- 13 Glossary & Naming: Glossary (table: term, kind, means, where it's from; sort A–Z; "Pull terms from other pages" offers names from Characters/Locations/Systems/Factions) · Naming Rules (per people/place-type: sounds & letters, how names are built, examples, off-limits names) · Pronunciation (term / how it's said). Term sheet: term, kind, also/never spelled, meaning, origin, first use.
+- 14 In-World Documents: Letters & Messages · Laws, Oaths & Decrees · Songs, Verse & Sayings · Records & Clippings (+ add); sets. Sheet: title, kind, written by & when, who has it now, who reads it & when, physical form, the text itself (full, large box), what it reveals or hides, notes on voice.
+- 15 Research & Sources: Facts & Findings (sets by topic; sheet: fact, where used, detail & nuance, where you bent it, source, link/file, how sure) · Sources (bibliography) · Experts & Interviews · Still to Find Out (checklist).
+- 16 Series & Future: The Series (title, how many & how sure, this book is, series question, how a reader can start anywhere) · Books (one row per book, title + one line) · Promises & Seeds (promised here paid later, planted quietly, must stay true, doors left open) · Ideas Parking Lot (one-liners). Lives in the World when linked.
+- Walk-through of the novel rail complete, Dec 28. Next: build on the test site.
+
+## Built on the test site, Dec 28
+
+Everything above through category 16 is now code: `sections.js` (new shape), `reference.js`, `app.js`
+(rail, pills, sets, rows, Guide me, Save section + ring, World bibles, five list views, cover step,
+contents, dividers), `header.js` (menu headings), `styles.css`. Still ideas, not code: drawing family
+trees (upload only for now), the AI collaborator, newsletter service, analytics, document styles beyond
+the one frame, "sort by date" on the timeline, picture tags showing on the sheet they point to.

@@ -1,0 +1,10 @@
+/* Self-hosted web fonts (SIL Open Font License; see the LICENSE files beside them).
+   Hosting them here means the site makes no request to Google when it loads. */
+@font-face { font-family: "Cinzel Decorative"; font-weight: 700; font-style: normal; font-display: swap; src: url("cinzel-decorative-latin-700-normal.woff2") format("woff2") }
+@font-face { font-family: "Cinzel"; font-weight: 500; font-style: normal; font-display: swap; src: url("cinzel-latin-500-normal.woff2") format("woff2") }
+@font-face { font-family: "Cinzel"; font-weight: 700; font-style: normal; font-display: swap; src: url("cinzel-latin-700-normal.woff2") format("woff2") }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap; src: url("eb-garamond-latin-400-normal.woff2") format("woff2") }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap; src: url("eb-garamond-latin-400-italic.woff2") format("woff2") }
+@font-face { font-family: "EB Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("eb-garamond-latin-600-normal.woff2") format("woff2") }
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-style: normal; font-display: swap; src: url("courier-prime-latin-400-normal.woff2") format("woff2") }
+@font-face { font-family: "Courier Prime"; font-weight: 700; font-style: normal; font-display: swap; src: url("courier-prime-latin-700-normal.woff2") format("woff2") }

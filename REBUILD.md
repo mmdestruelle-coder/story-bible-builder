@@ -129,16 +129,19 @@ Watch for:
 - `here` is the current file name; comparing it with each link's `href` is how the
   current page gets `aria-current="page"`.
 
-### 5. `sections.js`
+### 5. `reference.js` and `sections.js`
 
-Pure data. What it must do: describe each medium (`label`, `blurb`, `sections`), each
-section (`id`, `title`, `guide`, then either `fields` or `entries`), each field (`id`,
-`label`, `type`, `hint`).
+Pure data. `reference.js` is two tables. `sections.js` describes each medium as a list
+of **categories** (the rail); each category has **groups** (the pills); a group is either
+a `form` (one set of fields, in `blocks`) or `sheets` (many of one thing, described once
+by `sheet`). A block can carry two field lists, `fields` and `guided`, and the Guide me
+switch picks one. The comment at the top of the file is the whole grammar; read it first.
 
-Watch for: a section with `fields` is filled once; a section with `entries` is a
-repeating sheet (characters, locations) and `entries.fields` describes one sheet. The
-`id`s are the keys the saved data is stored under, so changing an `id` orphans anything
-users already typed. Add new ids; do not rename old ones.
+Watch for: the tiny helpers (`t`, `p`, `li`, `sel`, `ref`, `block`, `form`, `sheets`)
+exist so the lists stay readable; type them once and the rest is content. The `id`s are
+the keys the saved data is stored under, so changing an `id` orphans anything users
+already typed. Add new ids; do not rename old ones. `withStructure()` is how the other
+media reuse the novel's list with one group renamed.
 
 ### 6. `store.js`
 
@@ -147,38 +150,41 @@ text. Every function returns a Promise because the database answers later; `tx()
 one helper that wraps a request in a transaction and turns it into a Promise. Read this
 before `app.js`, since the app `await`s it.
 
-### 7. `app.js` (in six sittings)
+### 7. `app.js` (in eight sittings)
 
-**a. Storage.** `KEY`, `load()`, `save()`, the shape of `data`:
-`{ medium, bibles: { novel: {...}, screen: {...}, … } }`. Each bible is an object keyed
-by section id. `bible()` returns the current medium's bible.
+**a. Storage and shape.** `KEY`, `load()`, `save()`, and the comment at the top that
+draws `data`. `slot(cat, group)` is the one function that finds (or makes) the place a
+group's data lives; everything else asks it. `bibleFor()` decides whether that place is
+in the book or in its World.
 
-**b. Rail.** `renderRail()` turns `medium().sections` into buttons with `data-i`
-(the index). Clicking sets `current` and re-renders. `started(sec)` decides whether the
-dot is green.
+**b. Projects, worlds and routing.** `data.projects`; `proj()` is the open one;
+`worldOf()` the world it links to. `createProject`, `promoteToWorld`, `linkWorld`.
+`route()` reads the hash (`#p=<id>`, `#library`, `#novel`, `#world`).
 
-**c. Panel.** `renderPanel()` draws the current section: either its `fields` once, or one
-`.entry` block per item in the list for an `entries` section. `fieldHtml()` makes one
-input or textarea. Every input gets an `input` listener that writes into the data and
-calls `save()`. The up/down/delete buttons on entries use `data-act` to say which.
+**c. Rail and ring.** `renderRail()` draws two lists (basic, then advanced inside a
+`<details>`), numbered across both. `catState()` decides the dot (empty, half, done) from
+how many groups have `_done`. `progress()` counts groups for the ring in `renderTop()`.
 
-**d. Compile.** `compileHtml()` and `compileMd()` walk every section and build one
-document as a string. `standaloneHtml()` wraps the HTML in a full page so the download
-opens anywhere. `download()` makes a Blob and a temporary link to save it.
+**d. Panel.** `renderPanel()` draws the open category: heading, badge, guide, the pills
+(`groupsOf()` = built-in groups plus the writer's own), then either a form's blocks or a
+sheets group's list. `blockHtml()` draws one block and its Guide me switch;
+`fieldHtml()` one field on a six-column grid. `wirePanel()` attaches every listener by
+`data-` attribute: `data-f` for typing, `data-open`/`data-close` for rows, `data-add`,
+`data-del`, `data-move`, `data-addset`, `data-addgroup`, `data-save`.
 
-**e. Pictures.** An entry keeps `img: "<key>"`; `ImageStore` keeps the file. `shrink()`
-makes a JPEG blob; `hydrateImages()` fills every `<img data-imgkey>` after a render;
-`pictureData()` turns keys into data URLs so a compiled file carries its pictures.
-`migrateImages()` moves old data-URL pictures into the store once.
+**e. Lists.** `listHtml()` draws a sheets group five ways by `g.view`: rows in sets,
+pairs, timeline, outline, table, board. `rowHtml()` is a collapsed row; `sheetHtml()` the
+open sheet. Build rows first; add the other views one at a time.
 
-**f. Projects, routing and backup.** `data.projects` is the list of bibles; `proj()` is
-the open one. `route()` reads the hash (`#p=<id>` or `#novel`) and decides between the
-library and a bible. A backup code is text-only JSON → base64; a backup file is the same
-JSON with an `images` map inside. `restore()` accepts both, and old version-1 codes.
+**f. Pictures.** A sheet keeps `img` (and `img2` for face + full body); `ImageStore`
+keeps the file. `shrink()`, `hydrateImages()`, `pictureData()` as before.
 
-When you have rebuilt `app.js`, you are ready to add the done-marking tracker from
-`IDEAS.md`: it is a new field on each block in `data`, a button in `fieldHtml()`, and a
-ring in `renderMedia()` that counts them. Everything it needs, you will have written.
+**g. Compile.** `renderCover()` is the cover step; `compileHtml(pics, opts)` walks
+categories → groups → sets → sheets and writes cover, title page, contents and a divider
+per category. `compileMd()` is the plain version. `DOC_CSS` styles the download.
+
+**h. Backup.** As before, but a bible's code or file carries its World too (`bundle()`),
+and `restore()` accepts version 2 and 3.
 
 ## Rules for the rebuild
 

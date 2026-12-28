@@ -415,3 +415,10 @@ input[type="text"], textarea, select { font-family: var(--mono); font-size: 14px
 .habits { margin-top: 36px; max-width: 72ch }
 .habits h2 { font-size: 22px; margin-bottom: 8px }
 .habits li { margin: 0 0 8px }
+
+/* Early-version marks and the feedback ask */
+.beta { color: var(--gold-hi); border: 1px solid var(--gold); border-radius: 999px; padding: 1px 8px; font-size: 10.5px }
+.brandline .colophon a { display: inline; padding: 0; margin: 0; border: 0; border-bottom: 1px solid rgba(201,164,76,.5); border-radius: 0; color: var(--gold-hi); text-decoration: none; box-shadow: none; background: none }
+.feedback { margin-top: 36px; padding: 18px 22px; border: 1px solid var(--accent); border-radius: 10px; background: var(--panel); max-width: 72ch }
+.feedback h2 { font-size: 20px; margin: 0 0 8px; color: var(--accent) }
+.feedback p { margin: 0 }

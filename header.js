@@ -26,10 +26,27 @@
     { label: "My bibles", href: "builder.html#library" },
     { heading: "Start a story" },
     { label: "Novel", href: "builder.html#novel" },
-    { label: "Film / TV Script", href: "builder.html#screen" },
-    { label: "Comic / Graphic Novel", href: "builder.html#comic" },
-    { label: "Video Game", href: "builder.html#game" },
-    { label: "Tabletop Game", href: "builder.html#tabletop" },
+    { label: "Film / TV Script", items: [
+      { label: "Feature Film", href: "builder.html#feature" },
+      { label: "Television Series", href: "builder.html#tv" },
+      { label: "Short Film", href: "builder.html#short" },
+      { label: "Vertical Series", href: "builder.html#vertical" }
+    ] },
+    { label: "Comic / Graphic Novel", items: [
+      { label: "Comic Series", href: "builder.html#comic" },
+      { label: "Graphic Novel", href: "builder.html#graphic" },
+      { label: "Webcomic", href: "builder.html#webcomic" }
+    ] },
+    { label: "Video Game", items: [
+      { label: "Story-Driven Game", href: "builder.html#game" },
+      { label: "Systems Game with Story", href: "builder.html#sysgame" },
+      { label: "Interactive Fiction", href: "builder.html#ifiction" }
+    ] },
+    { label: "Tabletop Game", items: [
+      { label: "Roleplaying Campaign", href: "builder.html#tabletop" },
+      { label: "Board or Card Game", href: "builder.html#boardgame" },
+      { label: "Adventure Module", href: "builder.html#module" }
+    ] },
     { heading: "Start a world", note: "for a series" },
     { label: "World", href: "builder.html#world" }
   ];
@@ -75,6 +92,8 @@
                  <button class="dd-btn" aria-expanded="false" aria-haspopup="true" ${item.page === here ? 'aria-current="page"' : ""}>${esc(item.label)} <span class="caret" aria-hidden="true">▾</span></button>
                  <ul class="dd-menu" hidden>${item.items.map(i => i.heading
                    ? `<li class="dd-head">${esc(i.heading)}${i.note ? ` <span>· ${esc(i.note)}</span>` : ""}</li>`
+                   : i.items
+                   ? `<li class="dd-sub"><button type="button" class="dd-subbtn" aria-expanded="false">${esc(i.label)} <span class="caret" aria-hidden="true">◂</span></button><ul>${i.items.map(j => `<li>${linkHtml(j)}</li>`).join("")}</ul></li>`
                    : `<li>${linkHtml(i)}</li>`).join("")}</ul>
                </div>`
             : linkHtml(item)).join("")}
@@ -94,8 +113,16 @@
       dd.addEventListener("keydown", e => { if (e.key === "Escape") { open(false); btn.focus(); } });
       dd.addEventListener("focusout", e => { if (!dd.contains(e.relatedTarget)) open(false); });
       document.addEventListener("click", e => { if (!dd.contains(e.target)) open(false); });
+      /* A submenu (Film / TV Script) opens on hover or on tap of its button */
+      menu.querySelectorAll(".dd-sub").forEach(sub => {
+        const sb = sub.querySelector(".dd-subbtn");
+        const show = (on) => { sub.classList.toggle("open", on); sb.setAttribute("aria-expanded", on); };
+        sb.addEventListener("click", e => { e.stopPropagation(); show(!sub.classList.contains("open")); });
+        sub.addEventListener("mouseenter", () => show(true));
+        sub.addEventListener("mouseleave", () => show(false));
+      });
       /* Clicking a media link on the builder page itself: let app.js handle the hash. */
-      menu.addEventListener("click", () => open(false));
+      menu.addEventListener("click", e => { if (e.target.closest("a")) open(false); });
     });
     /* Mobile menu */
     const t = document.getElementById("menuToggle"), nav = document.getElementById("siteNav");

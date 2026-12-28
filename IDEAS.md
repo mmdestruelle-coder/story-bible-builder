@@ -127,3 +127,30 @@ Everything above through category 16 is now code: `sections.js` (new shape), `re
 contents, dividers), `header.js` (menu headings), `styles.css`. Still ideas, not code: drawing family
 trees (upload only for now), the AI collaborator, newsletter service, analytics, document styles beyond
 the one frame, "sort by date" on the timeline, picture tags showing on the sheet they point to.
+
+## Screen media, Dec 28
+
+Film / TV Script is a submenu: Feature Film · Television Series · Short Film (hover or tap; opens leftward;
+stacks on phones). Each is the novel's list changed where the screen differs: Overview (format & length
+with page-count table, two-minute pitch, series question for TV), Characters (actor or type; episodes /
+scenes they appear in), Locations (INT/EXT & time of day; standing set or location), Reference Images
+(Location Scouts; Storyboards board tagged to scenes; Shot References), Timeline wording, Structure
+(feature: Shape › Scenes in sequences; TV: Format & Season Arc › Episodes › Scenes; short: no Loose Ends),
+Style Guide (Tone & Visual Language; script conventions), In-World Documents (+ On-screen Text), Series &
+Future (Seasons / Films; series engine), and a 17th category, Pitch Materials (The Pitch, One-Pager,
+Comparables, Why Now Why You, The Room), different per type. Old "screen" bibles open as Feature Film.
+
+## Resources page (agreed Dec 28; build after the remaining media)
+
+- Nav: "Resources" between How to Use and About. Heading idea: "After the Bible".
+- One page, by medium. For each: three kinds of tool (draft · revise · format/publish; for screen: write · format · collaborate; games: narrative tools; tabletop: layout), one or two named picks each, a line on why, free options marked, and a "no tool needed" line in every section.
+- The user's own picks flagged ("I've used X since …; here's why, and its limitation"). Only tools he has used get that flag; anything else is "worth a look". If a link ever becomes an affiliate link, say so on the page.
+- For each tool, a short "taking your bible in" paragraph: Scrivener (Markdown into Research, or split per category/sheet), Word/Docs/Pages (HTML download keeps headings), Final Draft/Fade In/WriterDuet (bible beside the script; character notes pasted in), Obsidian/Notion (Markdown as is; glossary becomes links), Articy/Twine/Ink (entities; timeline and secrets drive branching), Print.
+- "Last checked" date at the top; keep short enough to recheck twice a year.
+- Follow-on code: Compile offers "Download for Scrivener" (zip of Markdown files, one per sheet) and an Obsidian variant.
+- Teaching link: the same page (or a sibling, "Learn") is where TRME courses and videos go when they exist — how to build a story bible, etc., free or for purchase. Keep a placeholder section at the foot: "Courses from TRME · coming" with the newsletter signup as the hook until there is something to sell.
+- Vertical Series added to the Film / TV flyout (Dec 28): micro-drama for the phone. Overview adds trope & promise and an episodes × seconds table; Structure is Format & Hooks (platform, episodes, runtime, paywall episode, parts) › Episodes (hook / beats / turn / cliffhanger / free–paywall–paid) › Threads › Loose Ends; Pitch asks for a platform plan. Comics next: Comic Series · Graphic Novel · Webcomic as a flyout.
+- Comics built (Dec 28): flyout Comic Series · Graphic Novel · Webcomic. Overview adds art style, color, team and a format table; Characters add design notes, palette, turnaround note (guided too); Locations add establishing shot and recurring angles; Reference Images: Character Designs, Thumbnails & Layouts, Page References; Structure: series = Shape & Arcs › Issues (by arc) › Pages (by issue), graphic novel = Shape › Chapters › Pages, webcomic = Format & Seasons › Episodes (by season) › Beats (by episode, with scroll position); Style Guide = Visual Language (line & color, panel grammar) + Lettering & Balloons + words-per-panel; In-World Documents + SFX & Lettering Treatments; Series & Future volumes/seasons; Pitch Materials with a publishing or platform plan. Next: Video Game, Tabletop, then Resources, About.
+- Resources › People (agreed Dec 28): a "Finding an artist" section (page rates, rights, a simple collaboration agreement, where artists are found, what the writer brings = the bible + pitch packet); same for colorists/letterers, narrative designers, editors. Below it, artists the user knows and can vouch for, one line + portfolio link, asked first, with a note that listing is no guarantee of availability or rates. At the top of the section a call for artists: "want your portfolio listed? send a link and a line" via email link; later an "I'm an artist" box on the newsletter signup. Landing page gets only a quiet footer line, "Artists, see Resources"; no banner.
+- Games and tabletop built (Dec 28): Video Game flyout = Story-Driven Game · Systems Game with Story · Interactive Fiction (Levels & Areas; Systems & Mechanics promoted to basic; Quests by act / Passages by route with Flags; Endings; UI terms; found text; The Player's Clock; design pitch). Tabletop flyout = Roleplaying Campaign · Board or Card Game · Adventure Module (NPCs & Pregens or Characters & Roles; Rules & Options / Mechanisms; Sessions › Scenes, Setup & Arc › Events › End States, Acts › Encounters; Handouts first under In-World Documents; "If the Players Do Nothing" fronts; publisher/crowdfunding packet with components). Rail hint counts the basic pages per medium.
+- Decoration per medium (deferred by the user, Dec 28): five artwork strips (book, screen, comic, game, tabletop) for the top-bar emblem, builder footer and default cover; panel stays plain; per-medium document styles at compile. Waiting on the user's art.

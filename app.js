@@ -79,12 +79,13 @@
      group of the category with the same id. */
   function migrate(o) {
     if (!o) return null;
-    if (o.v === 3 && Array.isArray(o.projects)) return o;
+    if (o.v === 3 && Array.isArray(o.projects)) { o.projects.forEach(p => { if (p.medium === "screen") p.medium = "feature"; }); return o; }
     let projects = [];
     if (o.v === 2 && Array.isArray(o.projects)) projects = o.projects;
     else if (o.bibles) for (const m in o.bibles) { if (!MEDIA[m]) continue; const p = makeProject(`Untitled ${MEDIA[m].label.toLowerCase()}`, m); p.bible = o.bibles[m]; projects.push(p); }
     else return null;
     for (const p of projects) {
+      if (p.medium === "screen") p.medium = "feature";
       if (!MEDIA[p.medium]) continue;
       const old = p.bible || {}, fresh = {};
       for (const cat of MEDIA[p.medium].categories) {
@@ -200,6 +201,7 @@
     const h = location.hash.replace("#", "");
     if (h.startsWith("p=")) return openProject(h.slice(2));
     if (h === "library") return showLibrary();
+    if (h === "screen") return showLibrary("feature");
     if (MEDIA[h]) { const p = byRecent().find(x => x.medium === h); return p ? openProject(p.id) : showLibrary(h); }
     if (proj()) openProject(proj().id); else showLibrary();
   }
@@ -235,7 +237,10 @@
   function renderLibrary(presetMedium) {
     const list = byRecent(), ws = worlds();
     const sel = presetMedium || "novel";
-    const opts = Object.keys(MEDIA).map(k => `<option value="${k}" ${k === sel ? "selected" : ""}>${esc(MEDIA[k].label)}${k === "world" ? " · for a series" : ""}</option>`).join("");
+    const opt = (k) => `<option value="${k}" ${k === sel ? "selected" : ""}>${esc(MEDIA[k].label)}${k === "world" ? " · for a series" : ""}</option>`;
+    let opts = "", grp = null;
+    for (const k of Object.keys(MEDIA)) { const g = MEDIA[k].group || null; if (g !== grp) { if (grp) opts += "</optgroup>"; if (g) opts += `<optgroup label="${esc(g)}">`; grp = g; } opts += opt(k); }
+    if (grp) opts += "</optgroup>";
     const worldOpts = `<option value="">No, a single story</option>` + ws.map(w => `<option value="${w.id}">${esc(w.title)}</option>`).join("") + `<option value="new">A new world, started with this book</option>`;
     $("library").innerHTML = `
       <form class="newbible" id="newForm">
@@ -308,14 +313,16 @@
   }
 
   /* ---------- render: rail ---------- */
+  const words = (n) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"][n] || String(n);
+  const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
   function renderRail() {
     const all = cats(), basic = all.filter(c => c.level === "basic"), adv = all.filter(c => c.level !== "basic");
     const btn = (c, n) => `<button data-i="${all.indexOf(c)}" aria-current="${all.indexOf(c) === cur.cat}"><span><span class="num">${String(n).padStart(2, "0")}</span>${esc(c.title)}</span><span class="dot ${catState(c)}"></span></button>`;
     let n = 0;
     let html = medium().isWorld
       ? `<div class="railhead">The shared pages</div>` + all.map(c => btn(c, ++n)).join("")
-      : `<div class="railhead">For beginning writers<small>Start here. The eight every bible needs.</small></div>` + basic.map(c => btn(c, ++n)).join("") +
-        `<details class="railadv" ${advancedOpen() ? "open" : ""}><summary>For advanced writers<small>Eight more, when the story asks for them.</small></summary>` + adv.map(c => btn(c, ++n)).join("") + `</details>`;
+      : `<div class="railhead">For beginning writers<small>Start here. The ${words(basic.length)} every bible needs.</small></div>` + basic.map(c => btn(c, ++n)).join("") +
+        `<details class="railadv" ${advancedOpen() ? "open" : ""}><summary>For advanced writers<small>${cap(words(adv.length))} more, when the story asks for them.</small></summary>` + adv.map(c => btn(c, ++n)).join("") + `</details>`;
     $("rail").innerHTML = html;
     $("rail").querySelectorAll("button").forEach(b => b.addEventListener("click", () => { cur.cat = +b.dataset.i; renderRail(); renderPanel(); window.scrollTo({ top: 0 }); }));
     const d = $("rail").querySelector(".railadv");
@@ -428,11 +435,12 @@
         : `<button class="ev" data-open="${it._id}"><span class="when">${esc(it.when)}</span><span class="what"><b>${esc(it.what || "(untitled)")}</b><span>${esc(it.changes || "")}</span></span><span class="tag">${esc(it.chapter || "")}</span></button>`)).join("")}</div>${addBtn()}`;
     }
     if (g.view === "outline") {
-      const shape = slot(cat, cat.groups[0]); const parts = String(shape.parts || "").split("\n").map(x => x.trim()).filter(Boolean);
+      const shape = slot(cat, cat.groups[0]); const parts = String(shape[g.partsField || "parts"] || "").split("\n").map(x => x.trim()).filter(Boolean);
       const extra = [...new Set(mine.map(it => it.part).filter(filled))].filter(x => !parts.includes(x));
       const cols = parts.concat(extra); const un = mine.filter(it => !filled(it.part));
-      const col = (name, items) => `<div class="act"><h5>${esc(name)}</h5>${items.map(it => `<button class="ch" data-open="${it._id}"><span>${esc(it.title || "(untitled)")}</span><i>${esc(it.pov || "")}</i></button>`).join("") || `<div class="hint">No chapters here yet</div>`}</div>`;
-      const outline = cols.length ? `<div class="acts">${cols.map(n => col(n, mine.filter(it => it.part === n))).join("")}${un.length ? col("Not placed", un) : ""}</div>` : `<p class="hint">Name the parts under Shape and chapters will sort themselves into columns here.</p>`;
+      const [f0, f1] = g.sheet.summary;
+      const col = (name, items) => `<div class="act"><h5>${esc(name)}</h5>${items.map(it => `<button class="ch" data-open="${it._id}"><span>${esc(it[f0] || "(untitled)")}</span><i>${esc(it[f1] || "")}</i></button>`).join("") || `<div class="hint">Nothing here yet</div>`}</div>`;
+      const outline = cols.length ? `<div class="acts">${cols.map(n => col(n, mine.filter(it => it.part === n))).join("")}${un.length ? col("Not placed", un) : ""}</div>` : `<p class="hint">Fill in the list under ${esc(cat.groups[0].title)} and the rows will sort themselves into columns here.</p>`;
       const opened = mine.find(it => it._id === openId);
       return outline + (opened ? open(opened) : "") + addBtn();
     }

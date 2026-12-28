@@ -89,6 +89,12 @@ input[type="text"], textarea, select { font-family: var(--mono); font-size: 14px
 .dd-head { white-space: nowrap; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); padding: 10px 12px 2px; border-top: 1px solid rgba(201,164,76,.35); margin-top: 6px }
 .dd-head span { color: var(--muted); letter-spacing: .04em; text-transform: none }
 .dd-head:first-child { border-top: 0; margin-top: 0 }
+.dd-sub { position: relative }
+.dd-subbtn { width: 100%; text-align: left; background: none; border: 0; color: #efe8d6; padding: 7px 12px; border-radius: 6px; display: flex; justify-content: space-between; gap: 10px; font-weight: 400; white-space: nowrap }
+.dd-subbtn .caret { color: var(--gold) }
+.dd-sub.open > .dd-subbtn, .dd-subbtn:hover { background: rgba(201,164,76,.15) }
+.dd-sub > ul { display: none; position: absolute; right: 100%; top: -7px; margin: 0 4px 0 0; padding: 6px; list-style: none; background: var(--navy-2); border: 1px solid var(--gold); border-radius: 8px; min-width: 200px; box-shadow: 0 10px 30px rgba(0,0,0,.18) }
+.dd-sub.open > ul { display: block }
 .menu-toggle { display: none; margin-left: auto; width: 44px; height: 44px; padding: 10px; background: transparent; border: 1px solid var(--line); border-radius: 6px; flex-direction: column; justify-content: space-between }
 .menu-toggle span { display: block; height: 2px; background: var(--gold-hi); border-radius: 1px }
 @media (max-width: 760px) {
@@ -98,6 +104,7 @@ input[type="text"], textarea, select { font-family: var(--mono); font-size: 14px
   .site-nav.open { display: flex }
   .site-nav a, .dd-btn { padding: 12px; width: 100%; text-align: left }
   .dd-menu { position: static; box-shadow: none; border: 0; border-left: 2px solid var(--gold); border-radius: 0; margin-left: 12px }
+  .dd-sub > ul { position: static; margin: 0 0 0 12px; border: 0; border-left: 2px solid var(--gold); border-radius: 0; box-shadow: none }
 }
 
 /* ---- Top bar ---- */
@@ -206,7 +213,8 @@ input[type="text"], textarea, select { font-family: var(--mono); font-size: 14px
 .act h5 { margin: 0 0 6px; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent) }
 .act .ch { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 6px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; font-size: 14px }
 .act .ch:first-of-type { border-top: 0 }
-.act .ch i { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 11.5px; white-space: nowrap }
+.act .ch i { font-style: normal; color: var(--muted); font-family: var(--mono); font-size: 11.5px; white-space: nowrap; max-width: 45%; overflow: hidden; text-overflow: ellipsis }
+.act .ch > span { min-width: 0 }
 
 /* Table view (glossary, words we use) */
 .sheettable { width: 100%; border-collapse: collapse; margin: 6px 0 12px; font-size: 14.5px }

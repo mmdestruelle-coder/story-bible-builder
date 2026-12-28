@@ -373,3 +373,45 @@ input[type="text"], textarea, select { font-family: var(--mono); font-size: 14px
 
 /* ---- Colophon under the footer banner ---- */
 .colophon { margin: 0; padding: 10px 16px; text-align: center; font-family: var(--mono); font-size: 11.5px; letter-spacing: .04em; color: #b9b19c; background: #04080f }
+
+/* About page: story on the left, a sticky sidebar on the right */
+.about { max-width: 1200px }
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 56px; align-items: start }
+.about h2 { font-size: 20px; margin: 28px 0 6px; color: var(--accent) }
+.about p { margin: 0 0 12px; max-width: 78ch }
+.about .sig { margin-top: 28px; color: var(--accent) }
+/* the signature is an inline SVG filled with currentColor, so it takes the page's gold in both schemes */
+.about .signature { display: block; color: var(--accent); margin: 0 0 8px }
+.about .signature svg { height: 230px; width: auto; display: block }
+.about .sig small { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+.about-side { position: sticky; top: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 20px }
+.about-side .about-logo { float: none; display: block; width: 100%; margin: 0 0 14px; border-radius: 8px; border: 2px solid var(--gold) }
+.about-side .slogan { font-family: var(--display); font-size: 17px; line-height: 1.35; text-align: center; color: var(--accent); margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line) }
+.about-side h3 { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 14px 0 8px }
+.about-side p { font-size: 15px; margin: 0 0 8px }
+.road { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--gold) }
+.road li { position: relative; padding: 0 0 12px 10px; font-size: 14.5px; line-height: 1.35 }
+.road li::before { content: ""; position: absolute; left: -21px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold) }
+.road b { display: block; font-family: var(--mono); font-weight: 400; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
+@media (max-width: 860px) { .about-grid { grid-template-columns: 1fr } .about-side { position: static } }
+
+/* How to Use: the landing page's step layout, with a vocabulary panel */
+.howto { max-width: 1100px }
+.howto .lead { max-width: 70ch }
+.vocab { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 18px 22px; margin: 24px 0 36px }
+.vocab h2 { font-size: 13px; font-family: var(--mono); font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px }
+.vocab dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px 28px; margin: 0 }
+.vocab dt { font-family: var(--display); font-size: 16px; color: var(--accent) }
+.vocab dd { margin: 2px 0 0; font-size: 15px; color: var(--muted) }
+.howto-steps .steptext { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 14px; align-items: start }
+.howto-steps .steptext::before { grid-row: 1 / span 9 }
+.howto-steps .steptext > * { grid-column: 2 }
+.howto-steps li { align-items: start }
+.howto-steps .steptext h2 { font-size: 22px; margin: 2px 0 8px }
+.howto-steps .steptext p { margin: 0 0 10px; font-size: 16.5px }
+.howto-steps .stepshot.stacked { display: grid; gap: 12px }
+.howto-steps .stepshot img { max-width: 100%; height: auto }
+.howto-steps .stepshot.stacked img:last-child { max-width: 300px }
+.habits { margin-top: 36px; max-width: 72ch }
+.habits h2 { font-size: 22px; margin-bottom: 8px }
+.habits li { margin: 0 0 8px }

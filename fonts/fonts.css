@@ -8,3 +8,6 @@
 @font-face { font-family: "EB Garamond"; font-weight: 600; font-style: normal; font-display: swap; src: url("eb-garamond-latin-600-normal.woff2") format("woff2") }
 @font-face { font-family: "Courier Prime"; font-weight: 400; font-style: normal; font-display: swap; src: url("courier-prime-latin-400-normal.woff2") format("woff2") }
 @font-face { font-family: "Courier Prime"; font-weight: 700; font-style: normal; font-display: swap; src: url("courier-prime-latin-700-normal.woff2") format("woff2") }
+
+/* Pinyon Script: stands in for the founder's signature on the About page until the real one arrives */
+@font-face { font-family: "Pinyon Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("pinyon-script-latin-400-normal.woff2") format("woff2"); }

@@ -45,9 +45,9 @@
 
   /* ---------- the drawer ---------- */
   const drawer = document.createElement("aside");
-  drawer.className = "ai"; drawer.hidden = true; drawer.setAttribute("aria-label", "Ask about this page");
+  drawer.className = "ai"; drawer.hidden = true; drawer.setAttribute("aria-label", "Ask AI about this page");
   drawer.innerHTML = `
-    <header><h3>Ask</h3><span class="aiwhere" id="aiWhere"></span><span class="aiwho" id="aiWho"></span><button class="ghost" id="aiClose" title="Close">×</button></header>
+    <header><h3>Ask AI</h3><span class="aiwhere" id="aiWhere"></span><span class="aiwho" id="aiWho"></span><button class="ghost" id="aiClose" title="Close">×</button></header>
     <section class="aisetup" id="aiSetup">
       <p>This lets you talk a page through with an AI model and accept its suggestions one card at a time. It runs on <strong>your own API key</strong>, which stays in this browser and is sent only to the company you choose. You pay for what you use (a conversation is usually a few cents); this site pays nothing and sees nothing.</p>
       <label class="label" for="aiProv">Provider</label>
@@ -75,7 +75,7 @@
 
   /* the button in the project tools */
   const tools = $("projectTools");
-  const openBtn = document.createElement("button"); openBtn.id = "aiBtn"; openBtn.className = "ghost"; openBtn.textContent = "Ask";
+  const openBtn = document.createElement("button"); openBtn.id = "aiBtn"; openBtn.className = "outline"; openBtn.textContent = "Ask AI";
   if (tools) tools.insertBefore(openBtn, $("compileBtn"));
 
   function provUi() {

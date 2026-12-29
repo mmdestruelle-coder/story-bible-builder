@@ -753,6 +753,48 @@
   let armed = false;
   $("clearBtn").addEventListener("click", () => { if (armed) { imageKeys(proj().bible).forEach(k => ImageStore.del(k)); proj().bible = {}; cur = { cat: 0, group: {}, open: {} }; save(); renderAll(); armed = false; $("clearBtn").textContent = "Clear this bible"; toast("Cleared"); } else { armed = true; $("clearBtn").textContent = "Click again to clear"; setTimeout(() => { armed = false; $("clearBtn").textContent = "Clear this bible"; }, 3000); } });
 
+
+  /* ---------- bridge for ai.js ----------
+     The AI panel lives in ai.js and talks to the bible only through this.
+     context(scope)  → text of the open page ("page") or the whole bible ("all"), plus a map of targets
+     apply(card)     → writes one accepted card into a field or a sheet and re-renders
+     where()         → the open category and group, for the panel's heading */
+  function mdOfCategory(cat, i) {
+    let out = `## ${i + 1}. ${cat.title}\n\n`;
+    for (const g of groupsOf(cat)) {
+      const s = slot(cat, g);
+      if (g.kind === "form") { const body = g.blocks.map(bl => fieldsOf(bl).map(f => valueMd(f, s[f.id])).join("")).join(""); if (body) out += `### ${g.title}\n\n${body}`; }
+      else for (const it of s.items) { const sm = summaryOf(g, it); if (!sm.length) continue; out += `### ${g.title} › ${sm[0]}\n\n`; for (const bl of g.sheet.blocks) out += fieldsOf(bl).filter(f => f.id !== g.sheet.summary[0]).map(f => valueMd(f, it[f.id])).join(""); }
+    }
+    return out;
+  }
+  function targetsOf(cat) {
+    return groupsOf(cat).map(g => ({ group: g.id, title: g.title, kind: g.kind, nameField: g.kind === "sheets" ? g.sheet.summary[0] : null,
+      fields: (g.kind === "form" ? g.blocks : g.sheet.blocks).flatMap(bl => fieldsOf(bl)).map(f => ({ id: f.id, label: f.label })) }));
+  }
+  window.SBB = {
+    where() { const cat = cats()[cur.cat]; const g = groupsOf(cat)[Math.min(cur.group[cat.id] || 0, groupsOf(cat).length - 1)]; return { title: proj().title, medium: medium().label, category: cat.title, categoryId: cat.id, group: g.title, groupId: g.id }; },
+    context(scope) {
+      const cs = cats(), cat = cs[cur.cat];
+      const text = scope === "all" ? cs.map((c, i) => mdOfCategory(c, i)).join("\n") : mdOfCategory(cat, cur.cat);
+      return { text, targets: targetsOf(cat), categoryId: cat.id, categoryTitle: cat.title };
+    },
+    apply(card) {
+      const cat = cats().find(c => c.id === card.categoryId) || cats()[cur.cat];
+      const g = groupsOf(cat).find(x => x.id === card.group); if (!g) return false;
+      const s = slot(cat, g);
+      if (g.kind === "form") { if (!g.blocks.some(bl => fieldsOf(bl).some(f => f.id === card.field))) return false; s[card.field] = card.append && filled(s[card.field]) ? s[card.field] + "\n" + card.value : card.value; }
+      else {
+        const nameF = g.sheet.summary[0], name = String(card.sheet || "").trim();
+        let it = name ? s.items.find(x => String(x[nameF] || "").trim().toLowerCase() === name.toLowerCase()) : null;
+        if (!it) { it = { _id: uid() }; if (name) it[nameF] = name; s.items.push(it); }
+        if (card.field && card.field !== nameF) it[card.field] = card.append && filled(it[card.field]) ? it[card.field] + "\n" + card.value : card.value;
+        cur.open[cat.id + "/" + g.id] = it._id; cur.group[cat.id] = groupsOf(cat).indexOf(g);
+      }
+      save(); if (cats()[cur.cat] !== cat) cur.cat = cats().indexOf(cat); renderPanel(); renderRail(); return true;
+    }
+  };
+
   save(false);   // writes the migrated shape back the first time
   route();
   ImageStore.persist();

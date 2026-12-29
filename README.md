@@ -9,6 +9,7 @@ Files
 - reference.js  CONTENT: the tables shown closed under a field (word counts by shelf, story shapes)
 - app.js        logic: rendering, saving to localStorage, Save section and the ring, World bibles, compile with cover, backup
 - store.js      the picture database (IndexedDB)
+- ai.js         the Ask panel: bring-your-own-key chat with Claude about the open page; cards the writer accepts into fields
 - header.js     the site header and Builder menu, shared by every page
 - sections.reference.js   older field drafts, not loaded by the page
 - tools/shots.js, tools/seed.js   retake the landing screenshots from a sample bible (needs Playwright)

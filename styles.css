@@ -422,3 +422,63 @@ input[type="text"], textarea, select { font-family: var(--mono); font-size: 14px
 .feedback { margin-top: 36px; padding: 18px 22px; border: 1px solid var(--accent); border-radius: 10px; background: var(--panel); max-width: 72ch }
 .feedback h2 { font-size: 20px; margin: 0 0 8px; color: var(--accent) }
 .feedback p { margin: 0 }
+
+/* Resources page */
+.resources { max-width: 1100px }
+.resources .lead.small { font-size: 16.5px; max-width: 72ch }
+.checked { font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: var(--muted) }
+.rnav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px }
+.rnav a { border: 1.5px solid var(--accent); border-radius: 999px; padding: 3px 12px; font-size: 13px; text-decoration: none; color: var(--fg) }
+.rnav a:hover { background: var(--accent); color: var(--accent-ink) }
+.resources .note { color: var(--muted); font-size: 14.5px; max-width: 72ch; margin: 0 0 8px }
+.rsec { margin-top: 40px }
+.rsec h2 { font-size: 24px; margin: 0 0 6px; color: var(--accent) }
+.tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; margin-top: 14px }
+.tool { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 16px 18px; display: grid; align-content: start; gap: 8px }
+.tool.pick { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset }
+.tool h3 { font-size: 18px; margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px }
+.tool p { margin: 0; font-size: 15px }
+.tool .carry { color: var(--muted); font-size: 14.5px }
+.tool .carry b { color: var(--accent); font-weight: 600 }
+.free { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ok); border: 1px solid var(--ok); border-radius: 999px; padding: 1px 7px }
+.mine { border-top: 1px solid var(--accent); padding-top: 8px; margin-top: 4px }
+.mlabel { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 4px }
+.mlabel.inline { display: inline; border: 1px solid var(--accent); border-radius: 999px; padding: 1px 7px }
+.mine p { font-style: italic }
+.howfind { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 24px; margin-top: 14px }
+.howfind h3 { font-size: 16px; margin: 0 0 4px; color: var(--accent) }
+.howfind p { margin: 0; font-size: 15px }
+.callout { margin-top: 22px; border: 1px solid var(--accent); border-radius: 10px; background: var(--panel); padding: 16px 20px; max-width: 76ch }
+.callout h3 { font-size: 17px; margin: 0 0 6px }
+.callout p { margin: 0; font-size: 15px }
+
+/* The AI drawer */
+.ai { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw); background: var(--panel); border-left: 1px solid var(--accent); box-shadow: -12px 0 40px rgba(0,0,0,.25); z-index: 50; display: grid; grid-template-rows: auto 1fr; }
+.ai header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line) }
+.ai header h3 { margin: 0; font-size: 18px }
+.aiwho { font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap }
+.aisetup select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px }
+.aiwhere { flex: 1; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.aisetup { padding: 16px; display: grid; gap: 10px; align-content: start }
+.aisetup p { margin: 0; font-size: 15px }
+.aichat { display: grid; grid-template-rows: auto 1fr auto; min-height: 0 }
+.aiopts { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; white-space: nowrap }
+.aimodel { width: 120px; padding: 3px 6px; font-size: 11px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--muted); font-family: var(--mono) }
+.ailog { overflow: auto; padding: 14px; display: grid; gap: 10px; align-content: start }
+.aimsg { padding: 10px 12px; border-radius: 10px; font-size: 15px; line-height: 1.45; max-width: 95% }
+.aimsg.me { background: var(--accent); color: var(--accent-ink); justify-self: end }
+.aimsg.bot { background: var(--bg); border: 1px solid var(--line) }
+.aimsg.sys { color: var(--muted); font-size: 13.5px; font-style: italic; border: 0 }
+.aicards { display: grid; gap: 8px; margin-top: 10px }
+.aicard { border: 1px solid var(--accent); border-radius: 8px; padding: 10px 12px; background: var(--panel) }
+.aicard.done { opacity: .55; border-style: dashed } .aicard.done .toolbar { display: none } .aicard.done::after { content: "Added to the page ✓"; font-family: var(--mono); font-size: 11px; color: var(--ok) }
+.aicard.fail::after { content: "Could not place this card"; font-family: var(--mono); font-size: 11px; color: #c0564f }
+.aict { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px }
+.aicv { font-size: 14.5px; white-space: pre-wrap }
+.aicard .toolbar { margin-top: 8px }
+button.small { padding: 4px 10px; font-size: 13px }
+.aiask { padding: 10px 14px 14px; border-top: 1px solid var(--line); display: grid; gap: 8px }
+.aiask textarea { width: 100%; resize: vertical }
+@media (min-width: 1100px) { body.ai-open .site { padding-right: 440px } }
+@media print { .ai { display: none } }
+.askhow { margin-top: 36px; max-width: 72ch } .askhow h2 { font-size: 22px; margin-bottom: 8px } .askhow p { margin: 0 }

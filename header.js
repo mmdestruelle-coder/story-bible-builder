@@ -57,6 +57,7 @@
        builder page itself remembers the last one used. */
     { label: "Builder", page: "builder.html", items: MEDIA_ITEMS },
     { label: "How to Use", href: "guide.html" },
+    { label: "Resources", href: "resources.html" },
     { label: "About TRME", href: "about.html" }
   ];
 

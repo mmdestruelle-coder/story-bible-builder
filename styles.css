@@ -484,3 +484,9 @@ button.small { padding: 4px 10px; font-size: 13px }
 .askhow { margin-top: 36px; max-width: 72ch } .askhow h2 { font-size: 22px; margin-bottom: 8px } .askhow p { margin: 0 }
 button.outline { border: 1.5px solid var(--accent); color: var(--accent); background: transparent; font-weight: 600 }
 button.outline:hover { background: var(--accent); color: var(--accent-ink) }
+.keys { margin-top: 36px; max-width: 80ch } .keys h2 { font-size: 22px; margin-bottom: 8px } .keys > p { margin: 0 0 10px }
+.keysteps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 16px 0 10px }
+.keysteps article { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 14px 16px; scroll-margin-top: 20px }
+.keysteps h3 { font-size: 16px; margin: 0 0 6px; color: var(--accent) } .keysteps ol { margin: 0; padding-left: 18px; font-size: 14.5px } .keysteps li { margin-bottom: 4px }
+.keysteps code { font-family: var(--mono); font-size: 13px; color: var(--accent) }
+.aisetup .hint a { color: var(--accent) }

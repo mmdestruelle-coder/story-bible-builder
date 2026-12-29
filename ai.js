@@ -53,6 +53,7 @@
       <label class="label" for="aiProv">Provider</label>
       <select id="aiProv">${Object.entries(PROVIDERS).map(([id, p]) => `<option value="${id}">${esc(p.name)}</option>`).join("")}</select>
       <div class="hint" id="aiProvNote"></div>
+      <div class="hint"><a id="aiKeyHelp" href="guide.html#keys" target="_blank" rel="noopener">How to get a key, and what it does →</a></div>
       <label class="label" for="aiKey">API key</label>
       <input type="password" id="aiKey" placeholder="" autocomplete="off">
       <div class="hint" id="aiKeyNote"></div>
@@ -82,6 +83,7 @@
     const p = prov(); $("aiProv").value = provId();
     $("aiProvNote").textContent = (p.note ? p.note + " " : "") + "Default model: " + p.model + ".";
     $("aiKey").placeholder = p.prefix + "…"; $("aiKeyNote").textContent = "Get one at " + p.where + ".";
+    $("aiKeyHelp").href = "guide.html#key-" + provId();
     $("aiModel").value = get(MODELOF(provId()), p.model);
     $("aiWho").textContent = p.name.replace(/ \(.*\)/, "");
   }

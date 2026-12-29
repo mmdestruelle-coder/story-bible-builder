@@ -60,6 +60,34 @@
     <p>The <strong>Ask AI</strong> button in the builder opens a side panel where you can talk a page through with an AI model (Claude by default; OpenAI, Grok or Gemini if that is what you use): what a character wants, which secret should break where, whether a timeline holds. It reads the page you are on (or, with the switch, the whole bible) and when it has something concrete it offers cards; <strong>Accept</strong> writes a card into the field or sheet, <strong>Dismiss</strong> drops it, and nothing enters your bible otherwise. It runs on your own API key from the provider you pick, kept in your browser and sent only to that company, so you pay for your own use and this site sees nothing. A key is separate from a chat subscription; the panel says where to get one. Conversations start fresh when you change pages.</p>
   </section>
 
+  <section class="keys" id="keys">
+    <h2>Getting an API key, and what it does</h2>
+    <p>An <strong>API key</strong> is a long password that lets a program (here, the Ask AI panel in your browser) talk to an AI company's models directly and bill the use to you. It is a separate product from a chat subscription: Claude Max, ChatGPT Plus, SuperGrok and Gemini Advanced pay for chatting on those companies' own sites, and do not include a key. A key is pay-as-you-go: you put a few dollars of credit on the account and each conversation draws a few cents from it. Every provider lets you set a monthly spending cap, and you should.</p>
+    <p>Treat the key like a password. The panel keeps it in your browser's storage on this device only, and sends it only to the company that issued it; this site never sees it. Do not paste it into email or a shared document, and if it ever leaks, delete it on the provider's site and make a new one. One key per device is a reasonable habit.</p>
+    <div class="keysteps">
+      <article id="key-anthropic"><h3>Anthropic (Claude)</h3><ol>
+        <li>Go to <a href="https://console.anthropic.com" rel="noopener">console.anthropic.com</a> and sign in or create an account. This is the developer side, separate from claude.ai.</li>
+        <li>Under <em>Billing</em>, add a payment method and buy a small amount of credit (five dollars lasts a long time). Set a monthly limit on the same page.</li>
+        <li>Under <em>API keys</em>, create a key, name it (say, "Story Bible Builder"), and copy it; it is shown once. It starts with <code>sk-ant-</code>.</li>
+        <li>In Ask AI, choose Anthropic, paste the key, press <em>Use this key</em>.</li></ol></article>
+      <article id="key-openai"><h3>OpenAI (ChatGPT's models)</h3><ol>
+        <li>Go to <a href="https://platform.openai.com" rel="noopener">platform.openai.com</a> and sign in. The platform account is separate from ChatGPT.</li>
+        <li>Under <em>Billing</em>, add credit and set a monthly budget.</li>
+        <li>Under <em>API keys</em>, create a key and copy it; it starts with <code>sk-</code>.</li>
+        <li>In Ask AI, choose OpenAI, paste the key, press <em>Use this key</em>.</li></ol></article>
+      <article id="key-xai"><h3>xAI (Grok)</h3><ol>
+        <li>Go to <a href="https://console.x.ai" rel="noopener">console.x.ai</a> and sign in.</li>
+        <li>Add credit under <em>Billing</em> and set a limit.</li>
+        <li>Under <em>API keys</em>, create a key and copy it; it starts with <code>xai-</code>.</li>
+        <li>In Ask AI, choose xAI, paste the key, press <em>Use this key</em>.</li></ol></article>
+      <article id="key-google"><h3>Google (Gemini)</h3><ol>
+        <li>Go to <a href="https://aistudio.google.com" rel="noopener">aistudio.google.com</a> and sign in with a Google account.</li>
+        <li>Choose <em>Get API key</em> and create one; it starts with <code>AIza</code>. Google offers a free tier with limits; paid use is set up in the same place.</li>
+        <li>In Ask AI, choose Google, paste the key, press <em>Use this key</em>.</li></ol></article>
+    </div>
+    <p class="hint">Menu names on these sites change from time to time; the path is always billing first, then API keys. If a key stops working, the usual causes are no credit left or a spending cap reached.</p>
+  </section>
+
   <section class="habits">
     <h2>A few habits that help</h2>
     <ul>
